@@ -1,5 +1,8 @@
 from django.shortcuts import render
 
-# Create your views here.
+from .models import Project
+
+
 def home(request):
-    return render(request, 'index.html', {'name': 'home'})
+    projects = Project.objects.filter(is_published=True)
+    return render(request, 'index.html', {'name': 'home', 'projects': projects})

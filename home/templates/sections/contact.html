@@ -19,7 +19,7 @@
             <div class="contact-card contact-info reveal chip-card tilt-card">
                 <h3>Contact Information</h3>
                 <p class="contact-desc">
-                    I am available for freelance work, full-time positions, and open-source collaboration.
+                    {{ profile.contact_intro }}
                 </p>
 
                 <div class="contact-details">
@@ -29,21 +29,23 @@
                         </div>
                         <div class="contact-text">
                             <span>Email</span>
-                            <a href="mailto:ezegbuhanson@gmail.com">ezegbuhanson@gmail.com</a>
+                            <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
                         </div>
                     </div>
 
+                    {% if phones %}
                     <div class="contact-item">
                         <div class="contact-icon">
                             <i class="fa-solid fa-phone"></i>
                         </div>
                         <div class="contact-text">
                             <span>Phone</span>
-                            <a href="tel:+2348116508239">+234 811 650 8239</a>
-                            <a href="tel:+2348165867855">+234 816 586 7855</a>
-                            <a href="tel:+2348188186475">+234 818 818 6475</a>
+                            {% for phone in phones %}
+                            <a href="{{ phone.tel_href }}">{{ phone.number }}</a>
+                            {% endfor %}
                         </div>
                     </div>
+                    {% endif %}
 
                     <div class="contact-item">
                         <div class="contact-icon">
@@ -51,7 +53,7 @@
                         </div>
                         <div class="contact-text">
                             <span>Location</span>
-                            <p>Port Harcourt, Nigeria</p>
+                            <p>{{ profile.location }}</p>
                         </div>
                     </div>
                 </div>
@@ -65,34 +67,15 @@
                 </p>
 
                 <ul class="social-links-list">
+                    {% for social in socials %}
                     <li>
-                        <a href="https://github.com/Brainxix" target="_blank" rel="noopener noreferrer" class="magnetic">
-                            <i class="fa-brands fa-github"></i>
-                            <span>GitHub</span>
+                        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="magnetic">
+                            <i class="{{ social.icon_class }}"></i>
+                            <span>{{ social.label }}</span>
                             <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
                         </a>
                     </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/chibuoke-ezegbu-a5b259237" target="_blank" rel="noopener noreferrer" class="magnetic">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                            <span>LinkedIn</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://x.com/Brainxix" target="_blank" rel="noopener noreferrer" class="magnetic">
-                            <i class="fa-brands fa-x-twitter"></i>
-                            <span>X (Twitter)</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://web.facebook.com/profile.php?id=61583801423434" target="_blank" rel="noopener noreferrer" class="magnetic">
-                            <i class="fa-brands fa-facebook-f"></i>
-                            <span>Facebook</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-                        </a>
-                    </li>
+                    {% endfor %}
                 </ul>
             </div>
 

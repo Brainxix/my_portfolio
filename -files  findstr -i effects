@@ -1,0 +1,31 @@
+[33me9789b7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Fix case sensitivity in static filenames
+ home/static/css/{Effects.css => effects.css} | 0
+ home/static/js/{Effects.js => effects.js}    | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+[33ma037c1d[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m making the render logs display everything
+ portfolio/asgi.py | 21 [32m+++++++++++++++++++++[m
+ 1 file changed, 21 insertions(+)
+[33me1d46c0[m  portfolio updated certification link added
+ home/static/css/Effects.css                    | 161 [32m++++++++[m
+ home/static/css/about.css                      | 494 [32m++++++++[m[31m-----------------[m
+ home/static/css/base.css                       | 259 [32m+++++++++[m[31m----[m
+ home/static/css/contact.css                    | 274 [32m+++++[m[31m---------[m
+ home/static/css/experience.css                 | 156 [32m++++[m[31m----[m
+ home/static/css/footer.css                     |  70 [32m++[m[31m--[m
+ home/static/css/hero.css                       | 118 [32m+++[m[31m---[m
+ home/static/css/projects.css                   | 175 [32m+++++[m[31m----[m
+ home/static/css/responsive.css                 |  55 [32m+[m[31m--[m
+ home/static/css/skills.css                     | 157 [32m+++[m[31m-----[m
+ home/static/images/degree.jpeg                 | Bin [31m0[m -> [32m55369[m bytes
+ home/static/js/Effects.js                      | 219 [32m+++++++++++[m
+ home/static/js/script.js                       |   2 [32m+[m[31m-[m
+ home/templates/base.html                       |  21 [32m+[m[31m-[m
+ home/templates/index.html                      |  41 [32m+[m[31m-[m
+ home/templates/sections/about.html             |  28 [32m+[m[31m-[m
+ home/templates/sections/contact.html           |  16 [32m+[m[31m-[m
+ home/templates/sections/experience.html        |  14 [32m+[m[31m-[m
+ home/templates/sections/projects.html          |  26 [32m+[m[31m-[m
+ home/templates/sections/skills.html            |  32 [32m+[m[31m-[m
+ portfolio/__pycache__/settings.cpython-314.pyc | Bin [31m2972[m -> [32m2997[m bytes
+ portfolio/__pycache__/urls.cpython-314.pyc     | Bin [31m1094[m -> [32m1369[m bytes
+ 22 files changed, 1273 insertions(+), 1045 deletions(-)

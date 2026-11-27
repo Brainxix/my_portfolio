@@ -24,6 +24,7 @@
     --max-width: 75rem;
     --section-spacing: 5.625rem;
     --navbar-bg: rgba(18, 19, 23, 0.92);
+    --section-bg: rgba(18, 19, 23, 0.68);
     --header-height: 4.6875rem;
 
     --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
@@ -55,6 +56,7 @@ body.light-mode {
     --border: rgba(23, 24, 28, 0.1);
 
     --navbar-bg: rgba(246, 244, 239, 0.92);
+    --section-bg: rgba(246, 244, 239, 0.72);
     --shadow-sm: 0 4px 10px -3px rgba(23, 24, 28, 0.1);
     --shadow-md: 0 12px 24px -6px rgba(23, 24, 28, 0.14);
     --shadow-lg: 0 22px 38px -10px rgba(23, 24, 28, 0.18);
@@ -67,6 +69,7 @@ body.light-mode {
 }
 
 html {
+    overflow-x: clip; /* stops sideways pan on phones from the off-canvas menu */
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
 }
@@ -389,7 +392,7 @@ h1, h2, h3, h4 {
     .nav-links {
         position: fixed;
         top: var(--header-height);
-        right: -100%;
+        right: 0;
         width: 80%;
         max-width: 18.75rem;
         height: calc(100vh - var(--header-height));
@@ -398,9 +401,13 @@ h1, h2, h3, h4 {
         padding: 2rem;
         gap: 1.5rem;
         border-left: 1px solid var(--border);
-        transition: right 0.3s ease;
+        /* Slide with transform instead of right:-100% — an off-screen
+           fixed element made the page scroll sideways on phones. */
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0.3s;
     }
-    .nav-links.active { right: 0; }
+    .nav-links.active { transform: translateX(0); visibility: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@
 
 .projects {
     padding: var(--section-spacing, 5rem) 0;
-    background: rgba(18, 19, 23, 0.68);
+    background: var(--section-bg);
 }
 
 /* Category Filter Buttons */
@@ -203,9 +203,10 @@
 .project-status {
     border-top: 1px solid var(--border);
     padding-top: 1.2rem;
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.6rem 1.5rem;
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--text-light);

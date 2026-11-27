@@ -11,17 +11,15 @@
             <div class="hero-badge">
                 <span class="led-dot"></span>
                 <span class="badge-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                <span>Graduate Electronic Engineer • Backend Developer</span>
+                <span>{{ profile.hero_badge }}</span>
             </div>
 
             <p class="greeting">Hello,</p>
-            <h1 class="hero-name">I'm <span id="typedName" data-text="Chibuoke Hanson Ezegbu">Chibuoke Hanson Ezegbu</span><span class="typing-caret" aria-hidden="true"></span></h1>
-            <h2 class="hero-role">Backend Developer • Python & Django Specialist</h2>
+            <h1 class="hero-name">I'm <span id="typedName" data-text="{{ profile.full_name }}">{{ profile.full_name }}</span><span class="typing-caret" aria-hidden="true"></span></h1>
+            <h2 class="hero-role">{{ profile.hero_role }}</h2>
 
             <p class="hero-description">
-                I build secure, scalable, and user-focused web applications using
-                Python, Django, PostgreSQL, and modern frontend tools. Passionate about
-                architecting clean backends and high-performance system designs.
+                {{ profile.hero_description }}
             </p>
 
             <div class="hero-buttons">
@@ -29,7 +27,7 @@
                     <i class="fa-solid fa-code"></i>
                     <span>View Projects</span>
                 </a>
-                <a href="{% static 'resume/Hanson_cv.pdf' %}" class="btn btn-secondary magnetic" download>
+                <a href="{% if profile.cv_url %}{{ profile.cv_url }}{% else %}{% static 'resume/Hanson_cv.pdf' %}{% endif %}" class="btn btn-secondary magnetic" {% if profile.cv_url %}target="_blank" rel="noopener"{% else %}download{% endif %}>
                     <i class="fa-solid fa-file-arrow-down"></i>
                     <span>Download CV</span>
                 </a>
@@ -45,13 +43,12 @@
             </div>
 
             <div class="hero-socials">
-                <a href="https://github.com/Brainxix" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="magnetic">
-                    <i class="fa-brands fa-github"></i>
+                {% for social in hero_socials %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }} Profile" class="magnetic">
+                    <i class="{{ social.icon_class }}"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/chibuoke-ezegbu-a5b259237" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="magnetic">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="mailto:ezegbuhanson@gmail.com" aria-label="Send Email" class="magnetic">
+                {% endfor %}
+                <a href="mailto:{{ profile.email }}" aria-label="Send Email" class="magnetic">
                     <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
@@ -59,7 +56,7 @@
 
         <div class="hero-image-wrapper">
             <div class="hero-image tilt-card">
-                <img src="{% static 'images/log.png' %}" alt="Chibuoke Hanson Ezegbu" loading="eager">
+                <img src="{% static 'images/log.png' %}" alt="{{ profile.full_name }}" loading="eager">
             </div>
         </div>
     </div>

@@ -5,7 +5,7 @@
 .skills {
     position: relative;
     padding: var(--section-spacing, 5rem) 0;
-    background: rgba(18, 19, 23, 0.68);
+    background: var(--section-bg);
 }
 
 .skills-container {

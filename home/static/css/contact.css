@@ -4,7 +4,7 @@
 
 .contact {
     position: relative;
-    background: rgba(18, 19, 23, 0.68);
+    background: var(--section-bg);
     padding: var(--section-spacing) 0;
 }
 

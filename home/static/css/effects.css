@@ -59,6 +59,11 @@
     display: inline-block;
 }
 
+.kinetic-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 .kinetic-char {
     display: inline-block;
     opacity: 0;

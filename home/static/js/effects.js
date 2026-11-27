@@ -167,13 +167,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const text = el.textContent;
         el.textContent = "";
         el.setAttribute("aria-label", text);
-        [...text].forEach((char, i) => {
-            const span = document.createElement("span");
-            span.className = "kinetic-char";
-            span.textContent = char === " " ? "\u00A0" : char;
-            span.style.transitionDelay = `${i * 0.02}s`;
-            span.setAttribute("aria-hidden", "true");
-            el.appendChild(span);
+        // Wrap each word so lines only break between words, never mid-word
+        let i = 0;
+        text.trim().split(/\s+/).forEach((word, w, words) => {
+            const wordSpan = document.createElement("span");
+            wordSpan.className = "kinetic-word";
+            wordSpan.setAttribute("aria-hidden", "true");
+            [...word].forEach((char) => {
+                const span = document.createElement("span");
+                span.className = "kinetic-char";
+                span.textContent = char;
+                span.style.transitionDelay = `${i++ * 0.02}s`;
+                wordSpan.appendChild(span);
+            });
+            el.appendChild(wordSpan);
+            if (w < words.length - 1) el.appendChild(document.createTextNode(" "));
         });
     });
 

@@ -11,7 +11,7 @@
     <meta name="description" content="Chibuoke Hanson Ezegbu — Backend Developer, Django Developer, Electronic Engineer, and problem solver.">
     <meta name="keywords" content="Chibuoke Hanson Ezegbu, Brainxix, Portfolio, Python, Django, Backend Developer, Electronic Engineer">
     <meta name="author" content="Chibuoke Hanson Ezegbu">
-    <meta name="theme-color" content="#2563EB">
+    <meta name="theme-color" content="#121317">
     <meta name="google-site-verification" content="dPTsWoWRtt62GNUmIwVkgh7ya1xwciqDXmacsYnxABI" />
     <!-- ================= OPEN GRAPH ================= -->
 
@@ -48,6 +48,16 @@
     <script src="{% static 'js/effects.js' %}" defer></script>
 </head>
 <body class="dark-mode">
+
+    <!-- Apply saved theme before first paint (avoids a dark flash for light-mode users) -->
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "light") {
+                document.body.classList.replace("dark-mode", "light-mode");
+                document.querySelector('meta[name="theme-color"]').content = "#f6f4ef";
+            }
+        } catch (e) {}
+    </script>
 
     <!-- ================= SKIP LINK ================= -->
 

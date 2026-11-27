@@ -4,7 +4,7 @@
 
 .about {
     position: relative;
-    background: rgba(18, 19, 23, 0.68);
+    background: var(--section-bg);
     padding: var(--section-spacing) 0;
 }
 
@@ -298,7 +298,7 @@
 
 .stats {
     padding: 1.5rem 0 4.5rem;
-    background: rgba(18, 19, 23, 0.68);
+    background: var(--section-bg);
 }
 
 .stats-grid {

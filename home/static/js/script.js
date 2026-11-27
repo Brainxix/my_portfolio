@@ -62,12 +62,16 @@ document.addEventListener("DOMContentLoaded", () => {
         themeBtn?.setAttribute("aria-pressed", String(theme === "dark"));
         themeIcon?.classList.toggle("fa-sun", theme === "dark");
         themeIcon?.classList.toggle("fa-moon", theme === "light");
+        document.querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "dark" ? "#121317" : "#f6f4ef");
     };
 
-    applyTheme(localStorage.getItem("theme") || "dark");
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+    applyTheme(savedTheme || "dark");
     themeBtn?.addEventListener("click", () => {
         const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-        localStorage.setItem("theme", nextTheme);
+        try { localStorage.setItem("theme", nextTheme); } catch (e) {}
         applyTheme(nextTheme);
     });
 
