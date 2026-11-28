@@ -4,8 +4,10 @@ Minimal Django storage backend that saves uploaded media to Cloudinary.
 Used only when the CLOUDINARY_URL environment variable is set (see settings.py).
 The cloudinary SDK reads CLOUDINARY_URL automatically.
 """
+import os
 import uuid
 from pathlib import PurePosixPath
+from urllib.parse import unquote, urlparse
 
 import cloudinary
 import cloudinary.uploader
@@ -13,9 +15,33 @@ from django.core.files.storage import Storage
 from django.utils.deconstruct import deconstructible
 
 
+def _configure_cloudinary():
+    """Read CLOUDINARY_URL (cloudinary://API_KEY:API_SECRET@CLOUD_NAME) explicitly,
+    so it works no matter when the cloudinary package was first imported."""
+    raw = os.environ.get("CLOUDINARY_URL", "").strip().strip('"').strip("'")
+    if raw.startswith("CLOUDINARY_URL="):
+        raw = raw[len("CLOUDINARY_URL="):]
+    url = urlparse(raw)
+    if url.scheme != "cloudinary" or not (url.username and url.password and url.hostname):
+        raise ValueError(
+            "CLOUDINARY_URL is missing or malformed. "
+            "Expected cloudinary://API_KEY:API_SECRET@CLOUD_NAME"
+        )
+    cloudinary.config(
+        cloud_name=url.hostname,
+        api_key=unquote(url.username),
+        api_secret=unquote(url.password),
+        secure=True,
+    )
+
+
 @deconstructible
 class CloudinaryMediaStorage(Storage):
     folder = "portfolio"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _configure_cloudinary()
 
     def _save(self, name, content):
         path = PurePosixPath(name)
