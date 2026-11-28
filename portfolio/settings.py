@@ -64,7 +64,7 @@ ROOT_URLCONF = 'portfolio.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],  # project-level overrides (admin theme)
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

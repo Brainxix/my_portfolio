@@ -3,6 +3,10 @@ from django.utils.html import format_html
 
 from .models import Project
 
+admin.site.site_header = "BRAINXIX Admin"
+admin.site.site_title = "BRAINXIX Admin"
+admin.site.index_title = "Manage your portfolio"
+
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):

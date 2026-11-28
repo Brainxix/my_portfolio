@@ -151,13 +151,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const start = performance.now();
         const duration = Math.min(1800, Math.max(700, target * 1.2));
-        const tick = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
+        let done = false;
+        const finish = () => {
+            done = true;
+            counter.textContent = `${target}${suffix}`;
+        };
+        const tick = () => {
+            if (done) return;
+            const progress = Math.min(Math.max((performance.now() - start) / duration, 0), 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             counter.textContent = `${Math.round(target * eased)}${suffix}`;
             if (progress < 1) requestAnimationFrame(tick);
+            else finish();
         };
         requestAnimationFrame(tick);
+        // Some phone browsers (battery saver, in-app browsers) pause animation
+        // frames, which left the number stuck at 0. Always land on the real value.
+        setTimeout(finish, duration + 150);
     };
 
     const counterObserver = new IntersectionObserver((entries, observer) => {

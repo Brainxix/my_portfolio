@@ -1,0 +1,277 @@
+/* ==========================================================
+   BRAINXIX admin theme — matches the portfolio's palette.
+   Overrides Django admin's own CSS variables, so every page
+   (lists, forms, login) picks it up. Light + dark supported.
+   ========================================================== */
+
+/* ---------- Dark (default, like the portfolio) ---------- */
+:root,
+html[data-theme="dark"] {
+    --bx-bg: #121317;
+    --bx-surface: #1c1d24;
+    --bx-surface-2: #191a20;
+    --bx-text: #edebe5;
+    --bx-muted: #96958c;
+    --bx-border: rgba(237, 235, 229, 0.1);
+    --bx-copper: #d9873f;
+    --bx-copper-dim: #a8672f;
+
+    --primary: var(--bx-copper);
+    --secondary: var(--bx-surface-2);
+    --accent: var(--bx-copper);
+    --primary-fg: #121317;
+
+    --body-fg: var(--bx-text);
+    --body-bg: var(--bx-bg);
+    --body-quiet-color: var(--bx-muted);
+    --body-medium-color: #c9c7bf;
+    --body-loud-color: #f5f3ee;
+
+    --header-color: var(--bx-text);
+    --header-branding-color: var(--bx-copper);
+    --header-bg: #0d0e11;
+    --header-link-color: var(--bx-text);
+
+    --breadcrumbs-fg: var(--bx-muted);
+    --breadcrumbs-link-fg: var(--bx-text);
+    --breadcrumbs-bg: var(--bx-surface-2);
+
+    --link-fg: var(--bx-copper);
+    --link-hover-color: #f0a865;
+    --link-selected-fg: #f0a865;
+
+    --hairline-color: var(--bx-border);
+    --border-color: rgba(237, 235, 229, 0.14);
+
+    --darkened-bg: var(--bx-surface-2);
+    --selected-bg: rgba(217, 135, 63, 0.14);
+    --selected-row: rgba(217, 135, 63, 0.1);
+
+    --button-fg: #121317;
+    --button-bg: var(--bx-copper);
+    --button-hover-bg: #e89a55;
+    --default-button-bg: var(--bx-copper);
+    --default-button-hover-bg: #e89a55;
+    --close-button-bg: #3a3b42;
+    --close-button-hover-bg: #4a4b53;
+    --delete-button-bg: #b4413a;
+    --delete-button-hover-bg: #c9534b;
+
+    --object-tools-fg: #121317;
+    --object-tools-bg: var(--bx-copper);
+    --object-tools-hover-bg: #e89a55;
+
+    --message-success-bg: rgba(125, 214, 140, 0.12);
+    --message-warning-bg: rgba(217, 135, 63, 0.14);
+    --message-error-bg: rgba(180, 65, 58, 0.18);
+
+    --font-family-primary: "Inter", system-ui, sans-serif;
+    --font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+
+    color-scheme: dark;
+}
+
+/* ---------- Light ---------- */
+html[data-theme="light"] {
+    --bx-bg: #f6f4ef;
+    --bx-surface: #ffffff;
+    --bx-surface-2: #eeebe3;
+    --bx-text: #292a2e;
+    --bx-muted: #6b6a63;
+    --bx-border: rgba(23, 24, 28, 0.1);
+    --bx-copper: #b86a28;
+
+    --primary: var(--bx-copper);
+    --secondary: var(--bx-surface-2);
+    --accent: var(--bx-copper);
+    --primary-fg: #ffffff;
+
+    --body-fg: var(--bx-text);
+    --body-bg: var(--bx-bg);
+    --body-quiet-color: var(--bx-muted);
+    --body-medium-color: #4a4b50;
+    --body-loud-color: #17181c;
+
+    --header-color: #17181c;
+    --header-branding-color: var(--bx-copper);
+    --header-bg: #ffffff;
+    --header-link-color: #17181c;
+
+    --breadcrumbs-fg: var(--bx-muted);
+    --breadcrumbs-link-fg: #17181c;
+    --breadcrumbs-bg: var(--bx-surface-2);
+
+    --link-fg: var(--bx-copper);
+    --link-hover-color: #8f4f17;
+    --link-selected-fg: #8f4f17;
+
+    --hairline-color: var(--bx-border);
+    --border-color: rgba(23, 24, 28, 0.16);
+
+    --darkened-bg: var(--bx-surface-2);
+    --selected-bg: rgba(184, 106, 40, 0.12);
+    --selected-row: rgba(184, 106, 40, 0.08);
+
+    --button-fg: #ffffff;
+    --button-bg: var(--bx-copper);
+    --button-hover-bg: #9c5820;
+    --default-button-bg: var(--bx-copper);
+    --default-button-hover-bg: #9c5820;
+    --close-button-bg: #8a8983;
+    --close-button-hover-bg: #6b6a63;
+
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: var(--bx-copper);
+    --object-tools-hover-bg: #9c5820;
+
+    --message-success-bg: #e6f4e8;
+    --message-warning-bg: #fbeedd;
+    --message-error-bg: #f8e1df;
+
+    color-scheme: light;
+}
+
+/* "Auto" follows the phone/computer setting */
+@media (prefers-color-scheme: light) {
+    html[data-theme="auto"] {
+        --bx-bg: #f6f4ef; --bx-surface: #ffffff; --bx-surface-2: #eeebe3;
+        --bx-text: #292a2e; --bx-muted: #6b6a63; --bx-border: rgba(23,24,28,0.1);
+        --bx-copper: #b86a28;
+        --primary-fg: #ffffff; --body-medium-color: #4a4b50; --body-loud-color: #17181c;
+        --header-color: #17181c; --header-bg: #ffffff; --header-link-color: #17181c;
+        --breadcrumbs-link-fg: #17181c; --link-hover-color: #8f4f17; --link-selected-fg: #8f4f17;
+        --border-color: rgba(23,24,28,0.16);
+        --selected-bg: rgba(184,106,40,0.12); --selected-row: rgba(184,106,40,0.08);
+        --button-fg: #ffffff; --button-hover-bg: #9c5820; --default-button-hover-bg: #9c5820;
+        --close-button-bg: #8a8983; --close-button-hover-bg: #6b6a63;
+        --object-tools-fg: #ffffff; --object-tools-hover-bg: #9c5820;
+        --message-success-bg: #e6f4e8; --message-warning-bg: #fbeedd; --message-error-bg: #f8e1df;
+        color-scheme: light;
+    }
+}
+
+/* ---------- Layout polish ---------- */
+body {
+    font-family: var(--font-family-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, #site-name, .module caption, .module h2 {
+    font-family: "Space Grotesk", var(--font-family-primary);
+    letter-spacing: -0.01em;
+}
+
+#header {
+    border-bottom: 1px solid var(--hairline-color);
+    padding: 12px 32px;
+    box-shadow: none;
+}
+
+.bx-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+}
+.bx-logo { height: 30px; width: auto; border-radius: 6px; }
+.bx-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--header-color);
+    letter-spacing: 0.04em;
+}
+.bx-tag {
+    font-family: var(--font-family-monospace);
+    font-size: 0.72rem;
+    color: var(--bx-copper);
+    border: 1px solid var(--bx-border);
+    border-radius: 999px;
+    padding: 2px 9px;
+}
+
+div.breadcrumbs {
+    border-bottom: 1px solid var(--hairline-color);
+    padding: 10px 32px;
+}
+
+/* Cards instead of flat boxes */
+.module, #changelist .changelist-form-container, .inline-group {
+    background: var(--bx-surface);
+    border: 1px solid var(--hairline-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.module h2, .module caption, .inline-group h2 {
+    background: transparent;
+    color: var(--body-loud-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--hairline-color);
+}
+#content-main .module { margin-bottom: 20px; }
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button,
+.object-tools a {
+    border-radius: 8px !important;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+.button:active, input[type=submit]:active { transform: translateY(1px); }
+.object-tools a { padding: 6px 14px; }
+
+.submit-row {
+    background: var(--bx-surface);
+    border: 1px solid var(--hairline-color);
+    border-radius: 10px;
+}
+
+/* Inputs */
+input[type=text], input[type=password], input[type=email], input[type=url],
+input[type=number], input[type=search], textarea, select, .vTextField {
+    background: var(--body-bg);
+    color: var(--body-fg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--bx-copper);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+/* Tables */
+#result_list thead th {
+    background: var(--darkened-bg);
+    color: var(--body-quiet-color);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+#result_list tbody tr:hover { background: var(--selected-row); }
+#result_list img { border-radius: 6px; }
+
+/* Sidebar nav (app list on the left) */
+#nav-sidebar { border-right: 1px solid var(--hairline-color); }
+#nav-sidebar .current-model { background: var(--selected-bg); }
+
+/* Login page */
+.login #container {
+    background: var(--bx-surface);
+    border: 1px solid var(--hairline-color);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.login #header { padding: 18px 24px; }
+
+/* Phones */
+@media (max-width: 767px) {
+    #header { padding: 10px 16px; }
+    div.breadcrumbs { padding: 10px 16px; }
+    .bx-tag { display: none; }
+}
