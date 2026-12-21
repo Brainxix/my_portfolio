@@ -18,6 +18,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
+from django.http import HttpResponse
 from django.urls import path, include
 
 from home.sitemaps import StaticViewSitemap
@@ -37,6 +38,7 @@ urlpatterns = [
         {'sitemaps': sitemaps},
         name='django.contrib.sitemaps.views.sitemap',
     ),
+     path("health/", lambda r: HttpResponse("ok")),
 ]
 
 # Serve local uploads during development (production uses Cloudinary)
